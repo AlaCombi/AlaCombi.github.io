@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlaCombi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #FFD700, #FF6B35, #1E90FF);
+            min-height: 100vh;
+            margin: 0;
+            padding-left: 280px;
+            transition: padding-left 0.3s ease;
+        }
+
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .welcome-title {
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(45deg, #FF6B35, #FFD700, #1E90FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-description {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 15px 15px 0 0;
+            background: linear-gradient(45deg, #FF6B35, #FFD700);
+        }
+
+        .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 15px 15px 0 0;
+            background: linear-gradient(45deg, #1E90FF, #FFD700);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .card-content {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(240, 248, 255, 0.95));
+            backdrop-filter: blur(20px);
+            box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+            z-index: 900;
+            padding: 0;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            border-right: 3px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .sidebar-logo {
+            max-width: 100%;
+            height: auto;
+            max-height: 150px;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, #FF6B35, #FFD700);
+            color: white;
+            margin-bottom: 0;
+        }
+
+        .sidebar-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .menu-section {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .menu-title {
+            padding: 1.5rem 1.5rem 1rem 1.5rem;
+            font-size: 1rem;
+            color: #333;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .menu-icon {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.1), rgba(255, 215, 0, 0.1));
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .menu-item:hover::before {
+            width: 100%;
+        }
+
+        .menu-item:hover {
+            color: #2c3e50;
+            border-left-color: #FF6B35;
+            transform: translateX(8px);
+            font-weight: 500;
+        }
+
+        .menu-item.active {
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.15), rgba(255, 215, 0, 0.15));
+            color: #2c3e50;
+            border-left-color: #FF6B35;
+            font-weight: bold;
+            border-left-width: 6px;
+        }
+
+        .submenu {
+            background: rgba(240, 248, 255, 0.5);
+        }
+
+        .submenu .menu-item {
+            padding: 1rem 2rem;
+            font-size: 0.95rem;
+            border-left-width: 2px;
+        }
+
+        .submenu .submenu .menu-item {
+            padding: 1rem 3rem;
+            font-size: 0.9rem;
+            border-left-width: 2px;
+        }
+
+        .submenu .menu-item .menu-icon,
+        .submenu .submenu .menu-item .menu-icon {
+            font-size: 1rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .food-grid, .beverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .food-card, .beverage-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .food-card::before, .beverage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .food-card:hover::before, .beverage-card:hover::before {
+            left: 100%;
+        }
+
+        .food-card:hover, .beverage-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .food-image, .beverage-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .food-name, .beverage-name {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .food-description, .beverage-description {
+            color: #555;
+            margin-bottom: 1rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .food-region, .beverage-region {
+            display: inline-block;
+            background: linear-gradient(45deg, #FF6B35, #FFD700);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        .search-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .search-box {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 300px;
+            max-width: 90%;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #FF6B35;
+        }
+
+        .ingredients-list {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius:  алиго20px;
+            margin-top: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-left: 0;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .welcome-description {
+                font-size: 1rem;
+            }
+            
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .food-grid, .beverage-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav class="sidebar" id="sidebar" aria-label="Menú de navegación">
+        <div class="sidebar-header">
+            <img src="img/logo.jpg" alt="Sabores del Ecuador" class="sidebar-logo" onerror="this.src='https://via.placeholder.com/150?text=Logo'">
+        </div>
+        
+        <div class="menu-section">
+            <div class="menu-title">Navegación</div>
+            <a href="#" class="menu-item active" data-filter="welcome" aria-current="page">
+                <span class="menu-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+        </div>
+        
+        <div class="menu-section">
+            <div class="menu-title">Ubicación</div>
+            <div class="submenu">
+                <a href="#" class="menu-item" data-filter="all">
+                    <span class="menu-icon">🌎</span>
+                    <span>Todos</span>
+                </a>
+                <div class="menu-item" role="button" aria-expanded="false" tabindex="0">
+                    <span class="menu-icon">🏫</span>
+                    <span>UPEC</span>
+                </div>
+                <div class="submenu">
+                    <a href="#" class="menu-item" data-filter="Upec-Costa">
+                        <span class="menu-icon">🌊</span>
+                        <span>Costa</span>
+                    </a>
+                    <a href="#" class="menu-item" data-filter="Upec-Sierra">
+                        <span class="menu-icon">🏔</span>
+                        <span>Sierra</span>
+                    </a>
+                    <a href="#" class="menu-item" data-filter="Upec-Amazonia">
+                        <span class="menu-icon">🌿</span>
+                        <span>Amazonía</span>
+                    </a>
+                </div>
+                <div class="menu-item" role="button" aria-expanded="false" tabindex="0">
+                    <span class="menu-icon">🏙</span>
+                    <span>Parque Central</span>
+                </div>
+                <div class="submenu">
+                    <a href="#" class="menu-item" data-filter="Parque Central-Costa">
+                        <span class="menu-icon">🌊</span>
+                        <span>Costa</span>
+                    </a>
+                    <a href="#" class="menu-item" data-filter="Parque Central-Sierra">
+                        <span class="menu-icon">🏔</span>
+                        <span>Sierra</span>
+                    </a>
+                    <a href="#" class="menu-item" data-filter="Parque Central-Amazonia">
+                        <span class="menu-icon">🌿</span>
+                        <span>Amazonía</span>
+                    </a>
+                </div>
+                <div class="menu-item" role="button" aria-expanded="false" tabindex="0">
+                    <span class="menu-icon">🪦</span>
+                    <span>Cementerio José María Azael Franco</span>
+                </div>
+                <div class="submenu">
+                    <a href="#" class="menu-item" data-filter="Cementerio José María Azael Franco-Costa">
+                        <span class="menu-icon">🌊</span>
+                        <span>Costa</span>
+                    </a>
+                    <a href="#" class="menu-item" data-filter="Cementerio José María Azael Franco-Sierra">
+                        <span class="menu-icon">🏔</span>
+                        <span>Sierra</span>
+                    </a>
+                    <a href="#" class="menu-item" data-filter="Cementerio José María Azael Franco-Amazonia">
+                        <span class="menu-icon">🌿</span>
+                        <span>Amazonía</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="welcome-section" id="welcomeSection">
+            <h1 class="welcome-title">🇪🇨 AlaCombi</h1>
+            <p class="welcome-subtitle">Descubre la rica gastronomía ecuatoriana</p>
+            <p class="welcome-description">
+                Bienvenido a AlaCombi, donde cada plato cuenta una historia de tradición, 
+                cultura y sabores únicos. Desde la costa del Pacífico hasta las cumbres andinas y la exuberante 
+                Amazonía, te invitamos a explorar la diversidad gastronómica que hace de Ecuador un destino 
+                culinario excepcional.
+            </p>
+            
+            <div class="mission-vision">
+                <div class="mission-card card">
+                    <span class="card-icon">🎯</span>
+                    <h3 class="card-title">Nuestra Misión</h3>
+                    <p class="card-content">
+                        Somos un establecimiento móvil dedicado a promover el turismo gastronómico en Tulcán,
+                        ofreciendo una experiencia culinaria auténtica que refleja las tradiciones de las regiones Costa, 
+                        Sierra y Amazónica del Ecuador, a través de nuestra propuesta, buscamos acercar a nuestros clientes 
+                        a la riqueza cultural y gastronómica del país.
+                    </p>
+                </div>
+                
+                <div class="vision-card card">
+                    <span class="card-icon">👁️</span>
+                    <h3 class="card-title">Nuestra Visión</h3>
+                    <p class="card-content">
+                        Ser reconocidos como líderes en la comercialización de comida ecuatoriana ambulante 
+                        en la ciudad de Tulcán en los próximos 5 años, ofreciendo productos de alta calidad 
+                        y creando un mercado leal y comprometido con nuestra oferta gastronómica.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <header id="originalHeader" style="display: none;">
+            <h1>🇪🇨 AlaCombi</h1>
+            <p class="subtitle">Descubre la rica gastronomía ecuatoriana</p>
+        </header>
+
+        <div class="search-container" id="searchContainer" style="display: none;">
+            <input type="text" id="searchBox" class="search-box" placeholder="Buscar platos y bebidas ecuatorianas..." aria-label="Buscar platos y bebidas">
+        </div>
+
+        <section id="foodSection" style="display: none;">
+            <h2 class="section-title">Platos</h2>
+            <div class="food-grid" id="foodGrid"></div>
+        </section>
+
+        <section id="beverageSection" style="display: none;">
+            <h2 class="section-title">Bebidas</h2>
+            <div class="beverage-grid" id="beverageGrid"></div>
+        </section>
+    </div>
+
+    <div id="foodModal" class="modal" role="dialog" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <span class="close" aria-label="Cerrar modal">×</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🌟 La gastronomía ecuatoriana: tradición, sabor y cultura en cada plato 🌟</p>
+        <p style="margin-top: 1rem; color: #7f8c8d;">Ecuador - Tierra de sabores únicos</p>
+    </footer>
+
+    <script>
+        const comidasEcuatorianas = [
+            {
+                nombre: "Ceviche de Camarón",
+                imagen: "img/cevichedecamaron.jpg",
+                descripcion: "Aunque los indígenas pre colombinos ya consumían productos marinos, el ceviche como tal es fruto del mestizaje con técnicas culinarias españolas, variante ecuatoriana destacada, combina camarones cocidos, cítricos, tomate y cebolla para lograr un balance fresco y dulce, reflejando la riqueza gastronómica de las costas y el dominio global del camarón.",
+                region: "Costa",
+                ubicaciones: ["Cementerio José María Azael Franco-Costa"],
+                ingredientes: ["Camarones", "Limón", "Cebolla morada", "Cilantro", "Maíz tostado", "Chifles", "Sal"],
+                preparacion: "Cocinar los camarones ligeramente, marinar en jugo de limón con cebolla morada y cilantro. Servir con maíz tostado y chifles."
+            },
+            {
+                nombre: "Encebollado",
+                imagen: "img/encebollado.jpeg",
+                descripcion: "Originario de los puertos de la costa ecuatoriana, esta sopa de pescado caliente con yuca y cebolla tiene raíces precolombinas vinculadas a la cultura Valdivia (aprox. 3500 a.C.), quienes ya hervían pescado en jarros de cerámica, durante la colonia, se popularizó entre trabajadores portuarios como “picante de pescado”, con los años tomó forma en Guayaquil, ganándose el título de Patrimonio Cultural Inmaterial del Ecuador en 2024, y se convirtió en un símbolo nacional.",
+                region: "Costa",
+                ubicaciones: ["Parque Central", "Parque Central-Costa", "Upec-Costa"],
+                ingredientes: ["Atún o albacora", "Yuca", "Cebolla", "Cilantro", "Limón", "Comino", "Sal", "Pimienta"],
+                preparacion: "Hervir el pescado, agregar yuca cortada y cocinar hasta que esté tierna. Servir con cebolla encurtida y cilantro."
+            },
+            {
+                nombre: "Tonga Manabita",
+                imagen: "img/images.jpeg",
+                descripcion: "La tonga es una preparación ancestral de la provincia de Manabí, un envuelto en hojas de plátano que combina arroz, plátano frito, salsa de maní y pollo, el cual surgió como almuerzo portátil de los campesinos y se ha popularizado en mercados urbanos.",
+                region: "Costa",
+                ubicaciones: ["Parque Central-Costa", "Upec-Costa", "Cementerio José María Azael Franco-Costa"],
+                ingredientes: ["Arroz", "Carne o pollo", "Hojas de plátano", "Maní", "Cebolla", "Ajo", "Comino", "Sal"],
+                preparacion: "Cocinar el arroz con carne o pollo sazonado, envolver en hojas de plátano y cocinar al vapor. Servir con salsa de maní."
+            },
+            {
+                nombre: "Hornado Pastuso",
+                imagen: "img/hornado.avif",
+                descripcion: "Derivado de tradiciones europeas, este plato se caracteriza por cerdo asado lentamente en horno de leña y sazonado con ají, cebolla y comino, la variante “pastusa” proviene del Carchi y Sucumbíos, donde se mantiene jugoso y se cocina durante al menos doce horas",
+                region: "Sierra",
+                ubicaciones: ["Upec", "Upec-Sierra", "Parque Central-Sierra", "Cementerio José María Azael Franco-Sierra"],
+                ingredientes: ["Cerdo", "Mote", "Cebolla", "Tomate", "Cilantro", "Ajo", "Comino", "Sal"],
+                preparacion: "Marinar el cerdo con especias locales, asar lentamente y servir con mote y ensalada de cebolla y tomate."
+            },
+            {
+                nombre: "Llapingachos",
+                imagen: "img/llapingachos.jpg",
+                descripcion: "Originario del cantón Ambato (provincia de Tungurahua), el llapingacho son tortillas de puré de papa mezclado con queso local, doradas en comal y acompañadas comúnmente de chorizo, huevo frito, ensalada, surgió como desayuno campesino nutritivo y económico, convirtiéndose en emblema de la gastronomía andina por su sabor “hecho en casa”.",
+                region: "Sierra",
+                ubicaciones: ["Upec", "Upec-Sierra", "Parque Central-Sierra"],
+                ingredientes: ["Papa", "Queso fresco", "Cebolla", "Achiote", "Sal", "Aceite"],
+                preparacion: "Hacer puré de papa, formar tortillas rellenas de queso y freír hasta dorar por ambos lados."
+            },
+            {
+                nombre: "Caucara",
+                imagen: "img/caucara.jpg",
+                descripcion: "La caucara es típica del norte andino, su nombre proviene de la olla de barro usada para su cocción sobre brasas, tradicionalmente servida en mercados rurales y ferias, este plato refleja la economía campesina y la riqueza culinaria de los valles andinos.",
+                region: "Sierra",
+                ubicaciones: ["Cementerio José María Azael Franco-Sierra"],
+                ingredientes: ["Papa", "Mote", "Carne de cerdo", "Cebolla", "Ajo", "Cilantro", "Comino", "Sal"],
+                preparacion: "Cocinar la carne de cerdo con papa y mote en un caldo sazonado con cebolla, ajo y cilantro. Servir caliente."
+            },
+            {
+                nombre: "Maito de Pescado",
+                imagen: "img/maito.jpeg",
+                descripcion: "El origen del Maito de pescado, un plato tradicional de la Amazonía ecuatoriana, se remonta a la época prehispánica y a las comunidades indígenas de la región; la palabra maito proviene del quichua y significa envuelto, se considera una comida de lujo que se servía en celebraciones ancestrales.",
+                region: "Amazonía",
+                ubicaciones: ["Cementerio José María Azael Franco", "Cementerio José María Azael Franco-Amazonia", "Upec-Amazonia", "Parque Central-Amazonia"],
+                ingredientes: ["Pescado de río", "Hojas de bijao", "Yuca", "Plátano", "Sal", "Especias amazónicas"],
+                preparacion: "Envolver el pescado sazonado en hojas de bijao y cocinar a la parrilla o al vapor."
+            },
+            {
+                nombre: "Volquetero",
+                imagen: "img/volquetero.jpeg",
+                descripcion: "Es un plato tradicional ecuatoriano originario de la ciudad del Puyo, en la provincia de Pastaza, en la Amazonía, se dice que fue creado por los operadores de volquetas durante la construcción de caminos en la Amazonía, quienes combinaron ingredientes de las tres regiones del Ecuador: Costa, Sierra y Amazonía.",
+                region: "Amazonía",
+                ubicaciones: ["Cementerio José María Azael Franco-Amazonia", "Upec-Amazonia", "Parque Central-Amazonia"],
+                ingredientes: ["Carne de res o cerdo", "Yuca", "Plátano", "Cebolla", "Ajo", "Especias amazónicas", "Sal"],
+                preparacion: "Asar o guisar la carne con especias amazónicas, acompañar con yuca cocida y plátano maduro asado."
+            }
+        ];
+
+        const bebidasEcuatorianas = [
+            {
+                nombre: "Agua",
+                imagen: "img/agua.jpg",
+                descripcion: "Agua pura y refrescante, ideal para acompañar cualquier comida ecuatoriana.",
+                region: "Todas",
+                ubicaciones: ["all"],
+                ingredientes: ["Agua purificada"],
+                preparacion: "Servir fría en un vaso limpio."
+            },
+            {
+                nombre: "Té Frío",
+                imagen: "img/te.jpg",
+                descripcion: "Té helado natural, ligeramente endulzado, con un toque de limón para un sabor refrescante.",
+                region: "Todas",
+                ubicaciones: ["all"],
+                ingredientes: ["Hojas de té", "Agua", "Azúcar", "Jugo de limón"],
+                preparacion: "Preparar una infusión de té, endulzar ligeramente, agregar jugo de limón y enfriar con hielo."
+            },
+            {
+                nombre: "Jugos Naturales",
+                imagen: "img/jugo.jpg",
+                descripcion: "Jugos frescos preparados con frutas tropicales ecuatorianas como maracuyá, mora o piña, sin azúcar añadida.",
+                region: "Todas",
+                ubicaciones: ["all"],
+                ingredientes: ["Frutas frescas (maracuyá, mora, piña, etc.)", "Agua"],
+                preparacion: "Licuar las frutas frescas con agua, colar si es necesario y servir frío."
+            }
+        ];
+
+        let todasLasComidas = [...comidasEcuatorianas];
+        let todasLasBebidas = [...bebidasEcuatorianas];
+        let filtroActual = 'welcome';
+        const modal = document.getElementById('foodModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeBtn = document.getElementsByClassName('close')[0];
+        const searchBox = document.getElementById('searchBox');
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const welcomeSection = document.getElementById('welcomeSection');
+        const originalHeader = document.getElementById('originalHeader');
+        const searchContainer = document.getElementById('searchContainer');
+        const foodSection = document.getElementById('foodSection');
+        const beverageSection = document.getElementById('beverageSection');
+        const foodGrid = document.getElementById('foodGrid');
+        const beverageGrid = document.getElementById('beverageGrid');
+        let lastFocusedElement = null;
+
+        function mostrarSeccion(seccion) {
+            if (seccion === 'welcome') {
+                welcomeSection.style.display = 'block';
+                originalHeader.style.display = 'none';
+                searchContainer.style.display = 'none';
+                foodSection.style.display = 'none';
+                beverageSection.style.display = 'none';
+            } else {
+                welcomeSection.style.display = 'none';
+                originalHeader.style.display = 'block';
+                searchContainer.style.display = 'block';
+                foodSection.style.display = 'block';
+                beverageSection.style.display = seccion === 'all' ? 'block' : 'none';
+            }
+        }
+
+        function filtrarPorRegion(filtro) {
+            if (filtro === 'welcome') {
+                return { comidas: [], bebidas: [] };
+            }
+            if (filtro === 'all') {
+                return { comidas: todasLasComidas, bebidas: todasLasBebidas };
+            }
+            return {
+                comidas: todasLasComidas.filter(comida => comida.ubicaciones.includes(filtro)),
+                bebidas: todasLasBebidas.filter(bebida => bebida.ubicaciones.includes(filtro))
+            };
+        }
+
+        function actualizarMenuActivo(filtro) {
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.filter === filtro) {
+                    item.classList.add('active');
+                    item.setAttribute('aria-current', 'page');
+                } else {
+                    item.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (item.dataset.filter) {
+                    const filtro = item.dataset.filter;
+                    filtroActual = filtro;
+                    
+                    actualizarMenuActivo(filtro);
+                    mostrarSeccion(filtro);
+                    
+                    if (filtro !== 'welcome') {
+                        const { comidas, bebidas } = filtrarPorRegion(filtro);
+                        renderizarComidas(comidas);
+                        renderizarBebidas(bebidas);
+                    }
+                    
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('open');
+                    }
+                    
+                    searchBox.value = '';
+                }
+            });
+        });
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = sidebar.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        function renderizarComidas(comidas) {
+            foodGrid.innerHTML = '';
+            if (comidas.length === 0) {
+                foodGrid.innerHTML = '<p style="text-align: center; color: #555;">No se encontraron platos para esta ubicación.</p>';
+            } else {
+                comidas.forEach((comida, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'food-card';
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+                    card.innerHTML = `
+                        <img src="${comida.imagen}" alt="${comida.nombre}" class="food-image" onerror="this.src='https://via.placeholder.com/200?text=Imagen+no+disponible';">
+                        <h3 class="food-name">${comida.nombre}</h3>
+                        <p class="food-description">${comida.descripcion}</p>
+                        <span class="food-region">${comida.region}</span>
+                    `;
+                    
+                    card.addEventListener('click', () => abrirModal(comida));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            abrirModal(comida);
+                        }
+                    });
+                    
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+
+                    foodGrid.appendChild(card);
+                });
+            }
+        }
+
+        function renderizarBebidas(bebidas) {
+            beverageGrid.innerHTML = '';
+            if (bebidas.length === 0) {
+                beverageGrid.innerHTML = '<p style="text-align: center; color: #555;">No se encontraron bebidas para esta ubicación.</p>';
+            } else {
+                bebidas.forEach((bebida, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'beverage-card';
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+                    card.innerHTML = `
+                        <img src="${bebida.imagen}" alt="${bebida.nombre}" class="beverage-image" onerror="this.src='https://via.placeholder.com/200?text=Imagen+no+disponible';">
+                        <h3 class="beverage-name">${bebida.nombre}</h3>
+                        <p class="beverage-description">${bebida.descripcion}</p>
+                        <span class="beverage-region">${bebida.region}</span>
+                    `;
+                    
+                    card.addEventListener('click', () => abrirModal(bebida));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            abrirModal(bebida);
+                        }
+                    });
+                    
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+
+                    beverageGrid.appendChild(card);
+                });
+            }
+        }
+
+        function abrirModal(item) {
+            lastFocusedElement = document.activeElement;
+            modalContent.innerHTML = `
+                <h2 id="modalTitle" style="color: #2c3e50; margin-bottom: 1rem;">
+                    ${item.nombre}
+                </h2>
+                <p style="margin-bottom: 1rem; font-size: 1.1rem;"><strong>Región:</strong> ${item.region}</p>
+                <p style="margin-bottom: 1rem; font-size: 1.1rem;"><strong>Ubicaciones:</strong> ${item.ubicaciones.join(', ')}</p>
+                <p style="margin-bottom: 1.5rem; line-height: 1.8;">${item.descripcion}</p>
+                
+                <div class="ingredients-list">
+                    <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">Ingredientes:</h3>
+                    <ul style="margin-left: 1rem;">
+                        ${item.ingredientes.map(ing => `<li style="margin-bottom: 0.25rem;">${ing}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">Preparación:</h3>
+                    <p style="line-height: 1.8;">${item.preparacion}</p>
+                </div>
+            `;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            document.getElementById('modalTitle').focus();
+        }
+
+        function cerrarModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            if (lastFocusedElement) {
+                lastFocusedElement.focus();
+            }
+        }
+
+        closeBtn.addEventListener('click', cerrarModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                cerrarModal();
+            }
+        });
+
+        searchBox.addEventListener('input', (e) => {
+            const termino = e.target.value.toLowerCase();
+            let comidasBase = filtroActual === 'welcome' ? todasLasComidas : filtrarPorRegion(filtroActual).comidas;
+            let bebidasBase = filtroActual === 'welcome' ? [] : filtrarPorRegion(filtroActual).bebidas;
+            
+            const comidasFiltradas = comidasBase.filter(comida => 
+                comida.nombre.toLowerCase().includes(termino) ||
+                comida.descripcion.toLowerCase().includes(termino) ||
+                comida.region.toLowerCase().includes(termino) ||
+                comida.ubicaciones.some(ubic => ubic.toLowerCase().includes(termino)) ||
+                comida.ingredientes.some(ing => ing.toLowerCase().includes(termino))
+            );
+
+            const bebidasFiltradas = bebidasBase.filter(bebida => 
+                bebida.nombre.toLowerCase().includes(termino) ||
+                bebida.descripcion.toLowerCase().includes(termino) ||
+                bebida.region.toLowerCase().includes(termino) ||
+                bebida.ubicaciones.some(ubic => ubic.toLowerCase().includes(termino)) ||
+                bebida.ingredientes.some(ing => ing.toLowerCase().includes(termino))
+            );
+
+            renderizarComidas(comidasFiltradas);
+            if (filtroActual === 'all') {
+                renderizarBebidas(bebidasFiltradas);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                cerrarModal();
+            }
+        });
+
+        mostrarSeccion('welcome');
+    </script>
+</body>
+</html>
